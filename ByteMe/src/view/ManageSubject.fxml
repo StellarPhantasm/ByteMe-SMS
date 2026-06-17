@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" style="-fx-padding: 20;" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://fxml.com/fxml/1" fx:controller="controller.SubjectController">
+    <Label text="Manage Subjects &amp; Schedules" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+    <GridPane hgap="10" vgap="5">
+        <TextField fx:id="txtCode" promptText="Subj Code" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtName" promptText="Subj Name" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="cmbDay" styleClass="combo-box" promptText="Day" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtStart" promptText="Start (HH:mm)" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="txtEnd" promptText="End (HH:mm)" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <TextField fx:id="txtRoom" promptText="Room" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <HBox spacing="10" GridPane.columnIndex="3" GridPane.rowIndex="1">
+		    <Button fx:id="btnSave" text="Add Subject" onAction="#saveSubject"/>
+		    <Button fx:id="btnDelete" text="Delete Subject" onAction="#deleteSubject"/>
+		</HBox>
+    </GridPane>
+    <TableView fx:id="tableSubjects" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCode" text="Code"/>
+            <TableColumn fx:id="colName" text="Subject Name"/>
+            <TableColumn fx:id="colProfessor" text="Professor"/>
+            <TableColumn fx:id="colDay" text="Day"/>
+            <TableColumn fx:id="colStart" text="Start Time"/>
+            <TableColumn fx:id="colEnd" text="End Time"/>
+            <TableColumn fx:id="colRoom" text="Room"/>
+        </columns>
+    </TableView>
+</VBox>

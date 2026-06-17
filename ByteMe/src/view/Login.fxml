@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://fxml.com/fxml/1"
+            fx:controller="controller.LoginController"
+            stylesheets="@main.css"
+            prefWidth="1280" prefHeight="720"
+            style="-fx-background-color: linear-gradient(to bottom, #800000, #b8860b);">
+
+    <!-- Centered login card -->
+    <center>
+        <VBox alignment="CENTER" spacing="20" styleClass="content-card"
+              style="-fx-padding: 40; -fx-max-width: 520; -fx-background-color: #ffffff;
+                     -fx-border-color: #b8860b; -fx-border-width: 3; -fx-background-radius: 10;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 12, 0, 4, 4);">
+
+            <!-- Title -->
+            <Label text="STUDENT MANAGEMENT SYSTEM"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #800000;"/>
+
+            <!-- Info section -->
+            <Label text="Welcome to ByteMe Academy"
+                   style="-fx-font-size: 16px; -fx-text-fill: #333333;"/>
+            <Label text="Please select your portal below. Faculty/Admin users can manage records, while students can view schedules, grades, and generate report cards."
+                   wrapText="true"
+                   style="-fx-font-size: 13px; -fx-text-fill: #555555; -fx-alignment: center;"/>
+
+            <!-- Portal buttons -->
+            <HBox spacing="20" alignment="CENTER">
+                <Button fx:id="btnFacultyView" text="Admin Portal" onAction="#showFacultyLogin" styleClass="button"/>
+                <Button fx:id="btnStudentView" text="Student Portal" onAction="#showStudentLogin" styleClass="button"/>
+            </HBox>
+
+            <!-- Login form -->
+            <VBox fx:id="loginForm" spacing="12" visible="false" alignment="CENTER">
+                <Label fx:id="lblRole" text="Portal Active"
+                       style="-fx-font-weight: bold; -fx-text-fill: #800000;"/>
+                <TextField fx:id="txtUser" promptText="Username" styleClass="input-field" prefWidth="250"/>
+                <PasswordField fx:id="txtPass" promptText="Password" styleClass="input-field" prefWidth="250"/>
+                <Button text="Login" onAction="#handleLogin" styleClass="button" prefWidth="250"/>
+            </VBox>
+
+            <!-- Footer note -->
+            <Label text="For assistance, contact IT Support at support@byteme.edu"
+                   style="-fx-font-size: 11px; -fx-text-fill: #777777;"/>
+        </VBox>
+    </center>
+</BorderPane>

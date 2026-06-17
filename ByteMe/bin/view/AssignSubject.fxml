@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox spacing="20" alignment="CENTER_LEFT" style="-fx-padding: 40;"
+      xmlns="http://javafx.com/javafx/8" xmlns:fx="http://fxml.com/fxml/1"
+      fx:controller="controller.AssignmentController">
+
+    <!-- Left side: label + form controls -->
+    <VBox spacing="15" alignment="TOP_LEFT" maxWidth="500">
+        <Label text="Assign Subject to Professor"
+               style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <ComboBox fx:id="cmbProf" styleClass="combo-box" promptText="Select Professor" maxWidth="Infinity"/>
+            <ComboBox fx:id="cmbSubject" styleClass="combo-box" promptText="Select Subject Code" maxWidth="Infinity"/>
+        </HBox>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button text="Assign Load" onAction="#handleAssign" maxWidth="Infinity"/>
+        </HBox>
+    </VBox>
+
+    <!-- Right side: assignments table -->
+    <TableView fx:id="tableAssignments" prefHeight="300" prefWidth="600">
+        <columns>
+            <TableColumn fx:id="colSubjectCode" text="Subject Code" prefWidth="120"/>
+            <TableColumn fx:id="colSubjectName" text="Subject Name" prefWidth="180"/>
+            <TableColumn fx:id="colProfessorId" text="Professor ID" prefWidth="120"/>
+            <TableColumn fx:id="colProfessorName" text="Professor Name" prefWidth="180"/>
+        </columns>
+    </TableView>
+</HBox>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="15" style="-fx-padding: 20;" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://fxml.com/fxml/1" fx:controller="controller.GradeController">
+
+    <!-- Title -->
+    <Label text="Encode Grades" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <!-- Professor + Classload selectors -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <ComboBox fx:id="cmbProf" styleClass="combo-box" promptText="Select Professor"/>
+        <ComboBox fx:id="cmbCourse" styleClass="combo-box" promptText="Course"/>
+        <ComboBox fx:id="cmbYear" styleClass="combo-box" promptText="Year"/>
+        <ComboBox fx:id="cmbSection" styleClass="combo-box" promptText="Section"/>
+    </HBox>
+
+    <!-- Student selector + Save button -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Select Student:"/>
+        <ComboBox fx:id="cmbStudents" styleClass="combo-box" promptText="Matching Students" prefWidth="220"/>
+        <Button text="Confirm Selection" onAction="#handleConfirm"/>
+        <Button fx:id="btnSaveAll" text="Save All Grades" onAction="#saveAllGrades"
+                style="-fx-background-color: #007bff; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <!-- Student info panel -->
+    <GridPane hgap="10" vgap="5" style="-fx-padding: 10;">
+        <Label text="Student ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <Label fx:id="lblStudentID" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Full Name:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <Label fx:id="lblFullName" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Course:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <Label fx:id="lblCourse" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Year:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <Label fx:id="lblYear" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Section:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <Label fx:id="lblSection" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <!-- Grades table -->
+    <TableView fx:id="tableGrades" editable="true" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCode" text="Subject Code" editable="false"/>
+            <TableColumn fx:id="colName" text="Subject Name" editable="false"/>
+            <TableColumn fx:id="colScore" text="Score" editable="true"/>
+            <TableColumn fx:id="colEquivalent" text="Equivalent" editable="true"/>
+            <TableColumn fx:id="colStatus" text="Status" editable="true"/>
+        </columns>
+    </TableView>
+
+</VBox>

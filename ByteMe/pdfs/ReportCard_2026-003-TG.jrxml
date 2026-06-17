@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+    name="ReportCard" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+    <parameter name="studentId" class="java.lang.String"/>
+    <parameter name="studentName" class="java.lang.String"/>
+    <parameter name="course" class="java.lang.String"/>
+    <parameter name="year" class="java.lang.String"/>
+    <parameter name="section" class="java.lang.String"/>
+    <queryString>
+        <![CDATA[
+            SELECT sub.code, sub.name, g.percentage, g.status
+            FROM subjects sub
+            LEFT JOIN grades g ON TRIM(sub.code) = TRIM(g.subject_code)
+                AND TRIM(g.student_id) = $P{studentId}
+            ORDER BY sub.code ASC
+        ]]>
+    </queryString>
+    <field name="code" class="java.lang.String"/>
+    <field name="name" class="java.lang.String"/>
+    <field name="percentage" class="java.lang.String"/>
+    <field name="status" class="java.lang.String"/>
+    <title>
+        <band height="145">
+            <staticText>
+                <reportElement x="0" y="10" width="555" height="30"/>
+                <textElement textAlignment="Center">
+                    <font size="18" isBold="true"/>
+                </textElement>
+                <text><![CDATA[STUDENT REPORT CARD]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="50" width="555" height="15"/>
+                <textElement><font size="12"/></textElement>
+                <textFieldExpression><![CDATA["Student Name:  " + $P{studentName}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="0" y="65" width="555" height="15"/>
+                <textElement><font size="12"/></textElement>
+                <textFieldExpression><![CDATA["Student ID:    " + $P{studentId}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="0" y="80" width="555" height="15"/>
+                <textElement><font size="12"/></textElement>
+                <textFieldExpression><![CDATA["Course:        " + $P{course}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="0" y="95" width="555" height="15"/>
+                <textElement><font size="12"/></textElement>
+                <textFieldExpression><![CDATA["Year:          " + $P{year}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="0" y="110" width="555" height="15"/>
+                <textElement><font size="12"/></textElement>
+                <textFieldExpression><![CDATA["Section:       " + $P{section}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+    <columnHeader>
+        <band height="25">
+            <staticText>
+                <reportElement x="0" y="0" width="45" height="25" backcolor="#8B0000" forecolor="#FFFFFF" mode="Opaque"/>
+                <textElement textAlignment="Center">
+                    <font size="12" isBold="true"/>
+                </textElement>
+                <text><![CDATA[#]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="45" y="0" width="80" height="25" backcolor="#8B0000" forecolor="#FFFFFF" mode="Opaque"/>
+                <textElement textAlignment="Center">
+                    <font size="12" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Subject ID]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="125" y="0" width="230" height="25" backcolor="#8B0000" forecolor="#FFFFFF" mode="Opaque"/>
+                <textElement textAlignment="Center">
+                    <font size="12" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Subject Name]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="355" y="0" width="100" height="25" backcolor="#8B0000" forecolor="#FFFFFF" mode="Opaque"/>
+                <textElement textAlignment="Center">
+                    <font size="12" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Grade]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="455" y="0" width="100" height="25" backcolor="#8B0000" forecolor="#FFFFFF" mode="Opaque"/>
+                <textElement textAlignment="Center">
+                    <font size="12" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Status]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+    <detail>
+        <band height="20">
+            <textField>
+                <reportElement x="0" y="0" width="45" height="20"/>
+                <textElement textAlignment="Center">
+                    <font size="11"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="45" y="0" width="80" height="20"/>
+                <textElement textAlignment="Center">
+                    <font size="11"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{code}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="125" y="0" width="230" height="20"/>
+                <textElement>
+                    <font size="11"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{name}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="355" y="0" width="100" height="20"/>
+                <textElement textAlignment="Center">
+                    <font size="11"/>
+                </textElement>
+                <textFieldExpression><![CDATA[($F{percentage} == null || $F{percentage}.equals("0.0")) ? "INC" : $F{percentage}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="455" y="0" width="100" height="20"/>
+                <textElement textAlignment="Center">
+                    <font size="11"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{status}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+</jasperReport>

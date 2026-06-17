@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="src" path="src"/>
+	<classpathentry kind="lib" path="C:/JAVA SDKs/commons-beanutils-1.9.4.jar"/>
+	<classpathentry kind="lib" path="C:/JAVA SDKs/commons-collections-3.2.2.jar"/>
+	<classpathentry kind="lib" path="C:/JAVA SDKs/commons-digester-2.1.jar"/>
+	<classpathentry kind="lib" path="C:/JAVA SDKs/commons-logging-1.2.jar"/>
+	<classpathentry kind="lib" path="C:/JAVA SDKs/groovy-all-2.4.21.jar"/>
+	<classpathentry kind="lib" path="C:/JAVA SDKs/itextpdf-5.5.13.3.jar"/>
+	<classpathentry kind="lib" path="C:/JAVA SDKs/jasperreports-6.20.0.jar"/>
+	<classpathentry kind="lib" path="C:/JAVA SDKs/jasperreports-annotation-processors-6.20.0.jar"/>
+	<classpathentry kind="lib" path="C:/JAVA SDKs/jasperreports-castor-6.20.0.jar"/>
+	<classpathentry kind="lib" path="C:/JAVA SDKs/jasperreports-chart-customizers-6.20.0.jar"/>
+	<classpathentry kind="lib" path="C:/JAVA SDKs/jasperreports-chart-themes-6.20.0.jar"/>
+	<classpathentry kind="lib" path="C:/JAVA SDKs/jasperreports-custom-visualization-6.20.0.jar"/>
+	<classpathentry kind="lib" path="C:/JAVA SDKs/jasperreports-fonts-6.20.0.jar"/>
+	<classpathentry kind="lib" path="C:/JAVA SDKs/jasperreports-functions-6.20.0.jar"/>
+	<classpathentry kind="lib" path="C:/JAVA SDKs/jasperreports-metadata-6.20.0.jar"/>
+	<classpathentry kind="lib" path="C:/JAVA SDKs/poi-5.2.3.jar"/>
+	<classpathentry kind="lib" path="C:/JAVA SDKs/spring-beans-5.3.27.jar"/>
+	<classpathentry kind="lib" path="C:/JAVA SDKs/spring-context-5.3.27.jar"/>
+	<classpathentry kind="lib" path="C:/JAVA SDKs/spring-core-5.3.27.jar"/>
+	<classpathentry kind="lib" path="C:/JAVA SDKs/sqlite-jdbc-3.53.1.0.jar"/>
+	<classpathentry kind="lib" path="C:/JAVA SDKs/commons-collections4-4.5.0.jar"/>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER">
+		<attributes>
+			<attribute name="module" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="con" path="org.eclipse.fx.ide.jdt.core.JAVAFX_CONTAINER">
+		<attributes>
+			<attribute name="module" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="lib" path="C:/JAVA SDKs/itext-2.1.7.jar"/>
+	<classpathentry kind="output" path="bin"/>
+</classpath>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://fxml.com/fxml/1"
+            fx:controller="controller.MainController"
+            stylesheets="@main.css"
+            style="-fx-padding: 0;"> <!-- let CSS handle padding -->
+
+    <!-- Top header -->
+	<top>
+	    <HBox alignment="CENTER" styleClass="header-bar" BorderPane.alignment="CENTER">
+	        <Label text="ByteMe Academy - Student Management System" styleClass="header-label" maxWidth="Infinity"/>
+	    </HBox>
+	</top>
+
+    <!-- Sidebar -->
+    <left>
+      <VBox spacing="10" styleClass="sidebar-card">
+         <Label text="Navigation" styleClass="sidebar-title"/>
+         <Separator/>
+         <Button text="Dashboard" onAction="#showDashboard" maxWidth="Infinity"/>
+         <Button text="Manage Faculty" onAction="#showFaculty" maxWidth="Infinity"/>
+         <Button text="Manage Students" onAction="#showStudents" maxWidth="Infinity"/>
+         <Button text="Manage Subjects" onAction="#showSubjects" maxWidth="Infinity"/>
+         <Button text="Assign Subjects" onAction="#showAssign" maxWidth="Infinity"/>
+         <Button text="Encode Grades" onAction="#showGrades" maxWidth="Infinity"/>
+         <Button text="Reports" onAction="#showReports" maxWidth="Infinity"/>
+         <Region VBox.vgrow="ALWAYS"/> <!-- fills empty space -->
+         <Separator/>
+         <Button text="Logout" onAction="#handleLogout" maxWidth="Infinity"/>
+      </VBox>
+   </left>
+
+    <!-- Dynamic content area -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-card"/>
+    </center>
+
+    <!-- Footer -->
+    <bottom>
+        <HBox alignment="CENTER" styleClass="footer-bar">
+            <Label text="© 2026 ByteMe - Student Management System" styleClass="footer-label"/>
+        </HBox>
+    </bottom>
+</BorderPane>
+

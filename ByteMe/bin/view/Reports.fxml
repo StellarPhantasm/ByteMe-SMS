@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" style="-fx-padding: 20;" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://fxml.com/fxml/1" fx:controller="controller.ReportsController">
+    <Label text="Class Performance Filter Reports" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+    <Separator/>
+    
+    <!-- Filter bar with Student selection -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <ComboBox fx:id="cmbCourse" styleClass="combo-box" promptText="Select Course" prefWidth="130"/>
+        <ComboBox fx:id="cmbYear" styleClass="combo-box" promptText="Select Year" prefWidth="120"/>
+        <ComboBox fx:id="cmbSection" styleClass="combo-box" promptText="Select Section" prefWidth="100"/>
+        <ComboBox fx:id="cmbStudent" styleClass="combo-box" promptText="Select Student" prefWidth="220"/>
+        <Button text="Confirm Selection" onAction="#handleConfirmSelection"
+                style="-fx-background-color: #007bff; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+    
+    <VBox fx:id="resultsContainer" spacing="10" VBox.vgrow="ALWAYS" visible="true">
+        <HBox alignment="CENTER_LEFT">
+            <Label text="Subjects and Grades" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Generate Report Card" 
+                    onAction="#handleExportFilteredReport" 
+                    style="-fx-font-weight: bold; -fx-background-color: #28a745; -fx-text-fill: white;"/>
+        </HBox>
+        
+        <!-- Table now shows subjects for the selected student -->
+        <TableView fx:id="tblReportSubjects" VBox.vgrow="ALWAYS" prefHeight="350">
+            <columns>
+                <TableColumn fx:id="colSubjectCode" text="Subject Code" prefWidth="120"/>
+                <TableColumn fx:id="colSubjectName" text="Subject Name" prefWidth="250"/>
+                <TableColumn fx:id="colGrade" text="Grade" prefWidth="110"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="120"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>
